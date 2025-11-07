@@ -1,23 +1,22 @@
 CREATE TABLE user (
-id INTEGER PRIMARY KEY AUTOINCREMENT,
-name TEXT NOT NULL
+    name TEXT PRIMARY KEY NOT NULL,
+    pass TEXT NOT NULL,
+    money INTEGER NOT NULL
+
 );
 
-CREATE INDEX user_name ON user(name);
+INSERT INTO user VALUES
+    ('vader', 1234, 100000000),
+    ('luke', 1234, 10000000),
+    ('leia', 1234, 1000000),
+    ('solo', 1234, 1000000),
+    ('chewbacca', 1234, 1000000000);
 
-INSERT INTO user VALUES (1, 'Иван Петров');
+money:
+SELECT money FROM user WHERE name = ?;
 
-all:
-SELECT * FROM user;
+pass:
+SELECT pass FROM user WHERE name = ?;
 
-user:
-SELECT * FROM user WHERE id=?;
-
-insert:
-INSERT INTO user(name) VALUES (?);
-
-add:
-INSERT INTO user VALUES ?;
-
-delete:
-DELETE FROM user WHERE id=?;
+minus:
+UPDATE user SET money = money - ? WHERE name = ?;
